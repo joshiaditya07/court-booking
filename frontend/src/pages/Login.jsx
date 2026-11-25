@@ -17,6 +17,7 @@ const Login = () => {
     try {
       const res = await api.post("/auth/login", form);
       login(res.data.token, res.data.user);
+      setForm({ email: "", password: "" });
       toast.success("Welcome back");
       navigate(location.state?.from?.pathname || "/", { replace: true });
     } catch (err) {
@@ -25,10 +26,10 @@ const Login = () => {
   };
 
   return (
-    <form className="card form" onSubmit={handleSubmit}>
+    <form className="card form" onSubmit={handleSubmit} autoComplete="off">
       <h2>Login</h2>
-      <input name="email" type="email" placeholder="Email" value={form.email} onChange={handleChange} required />
-      <input name="password" type="password" placeholder="Password" value={form.password} onChange={handleChange} required />
+      <input name="email" type="email" placeholder="Email" value={form.email} onChange={handleChange} autoComplete="off" required />
+      <input name="password" type="password" placeholder="Password" value={form.password} onChange={handleChange} autoComplete="off" required />
       <button className="btn" type="submit">Login</button>
       <p>No account? <Link to="/register">Register</Link></p>
     </form>
